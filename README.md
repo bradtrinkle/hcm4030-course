@@ -18,6 +18,7 @@ Student-facing course site (Iowa State cardinal and gold), hosted with GitHub Pa
 | `index.html` | Course home and journey |
 | `start-here.html` | Week 1 setup: welcome video, syllabus and Canvas, Microsoft 365 plan, AI coach, automatic saving |
 | `module-1.html` to `module-12.html` | Module walkthroughs (Modules 1 to 12 built so far) |
+| `technique-map.html` | Every prompt technique, its official name, and the module where it is taught (printable) |
 | `final.html` | Final board presentation (recorded video, deck, reflection) |
 | `assets/config.js` | **Edit this:** video links and Canvas submission links per module (the Canvas integration) |
 | `assets/common.js` | Shared behavior: quick-check hashing, auto-save, backup, copy buttons, reviewer mode |
