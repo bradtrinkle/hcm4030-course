@@ -15,8 +15,8 @@ Student-facing course site (Iowa State cardinal and gold), hosted with GitHub Pa
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Start Here (the course home): welcome, welcome video, story, how modules work, journey, then Week 1 setup (syllabus and Canvas, Microsoft 365 plan, AI coach, automatic saving) |
-| `start-here.html` | Redirect to `index.html`, so old Canvas links still work |
+| `index.html` | Course home: welcome, welcome video, story, how modules work, journey |
+| `start-here.html` | Week 1 setup: syllabus and Canvas, Microsoft 365 plan, AI coach, automatic saving |
 | `module-1.html` to `module-12.html` | Module walkthroughs (Modules 1 to 12 built so far) |
 | `technique-map.html` | Every prompt technique, its official name, and the module where it is taught (printable) |
 | `final.html` | Final board presentation (recorded video, deck, reflection) |
