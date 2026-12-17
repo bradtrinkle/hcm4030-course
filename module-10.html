@@ -143,7 +143,10 @@
   </div>
   <div class="card">
     <h3>Worked example, on a different made-up case</h3>
-    <p>Imagine a clinic manager planning flu-shot clinics for 2,000 patients. Instead of one big prompt, she uses three. Prompt 1: "From this patient list, count patients by age group and by clinic." She checks the counts against her spreadsheet before going on; if a clinic is missing, she fixes it now. Prompt 2: "Using these counts, schedule clinics over four Saturdays, no more than 150 shots per nurse per day." She checks the math. Prompt 3: "Using this schedule, list the staff and supplies for each Saturday." An error caught in link 1 never reaches the schedule or the supply list; one found only at the end would be buried three layers deep.</p>
+    <p>Imagine a clinic manager planning flu-shot clinics. Instead of one big prompt, she chains three and checks each answer before she sends the next. These are Copilot's real answers (run Dec 17, 2026, trimmed).</p>
+    <p>Link 1: she pastes her patient counts by clinic and age group and asks for totals. Copilot returns North 700, South 600, West 700, 2,000 in all. She checks them against her list, and they are right.</p>
+    <p>Link 2: "Using those totals, schedule the flu-shot clinics over four Saturdays ... We have 4 nurses, and each nurse can give no more than 150 shots per day." Copilot's first table needed 5 nurses on Saturday 4, and it flagged that itself ("exceeding your four-nurse limit"). Its revised schedule has 500 shots and 4 nurses every Saturday. She re-adds it: 700, 600, and 700, with no nurse over 150.</p>
+    <p>Link 3: "Using the revised schedule, list the staff and supplies ..." Because link 2 was fixed first, the supply list matches a schedule that works. Link 3 still added "3 receptionists ... 3 medical assistants" she never said she had, so she checks that link too. An error caught early never reaches the later links; one found only at the end would be buried three layers deep.</p>
   </div>
   <div class="jordan"><div class="face" aria-hidden="true">LH</div><div class="bubble"><b class="who">Laura</b>Chain three prompts: training needs by group, then a schedule, then a go-live support plan. Check each answer before you send the next prompt.</div></div>
   <div class="card">
