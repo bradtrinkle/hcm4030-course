@@ -165,6 +165,33 @@ ${body}
   }
   $$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{ copyText($(b.dataset.copy).textContent.trim()).then(ok=>{ if(!ok) return; const o=b.dataset.label||b.textContent; b.dataset.label=o; b.textContent="Copied!"; setTimeout(()=>b.textContent=o,1500); }); }));
   $$("[data-copy-draft]").forEach(b=>b.addEventListener("click",()=>copyText(asText(true))));
+  /* ---------- coach file: instructions + rubric + draft in one .txt to attach in Copilot ---------- */
+  async function getText(url){ try{ const r = await fetch(url,{cache:"no-cache"}); return r.ok ? await r.text() : ""; }catch(_){ return ""; } }
+  function rubricToText(html){
+    const d = new DOMParser().parseFromString(html,"text/html");
+    const rows = [...d.querySelectorAll("table tr")].slice(1).map(tr=>{
+      const c = [...tr.children].map(td=>td.textContent.replace(/\s+/g," ").trim());
+      return c[0]+" ("+c[1]+" points)\n  Full marks: "+c[2]+"\n  Partial: "+c[3]+"\n  Low: "+c[4];
+    });
+    const notes = [...d.querySelectorAll("p.hint")].slice(1).map(p=>p.textContent.replace(/\s+/g," ").trim());
+    return rows.join("\n\n")+(notes.length?"\n\n"+notes.join("\n"):"");
+  }
+  async function saveCoachFile(){
+    const [coach, rubricHtml] = await Promise.all([getText("downloads/coach-instructions.txt"), getText("downloads/module-"+N+"-rubric.html")]);
+    const draft = asText(true);
+    const line = "=".repeat(60);
+    const txt = "HCM 4030 COACH FILE · "+LABEL+": "+TITLE+" · "+new Date().toLocaleString()+"\n"+
+      "Coach: follow PART 1. Use PART 2 to score. Give feedback on PART 3.\n\n"+
+      line+"\nPART 1. COACH INSTRUCTIONS\n"+line+"\n"+(coach.trim()||"(Could not load the coach instructions. Paste them from the Start Here page.)")+"\n\n"+
+      line+"\nPART 2. "+LABEL.toUpperCase()+" RUBRIC\n"+line+"\n"+(rubricHtml?rubricToText(rubricHtml):"(Could not load the rubric. Open it from Step 6 and paste it.)")+"\n\n"+
+      line+"\nPART 3. MY DRAFT\n"+line+"\n"+(draft.trim()||"(No answers written yet.)")+"\n";
+    const blob = new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "HCM4030_"+LABEL.replace(/ /g,"")+"_coach_file.txt";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    toast("Coach file saved. Attach it in Copilot and type: Coach me");
+  }
+  $$("[data-coach-file]").forEach(b=>b.addEventListener("click",saveCoachFile));
   $$("[data-download]").forEach(b=>b.addEventListener("click",()=>{
     const need = $$(".step").filter(s=>Number(s.dataset.step)<=Number(b.dataset.download||TOTAL)).flatMap(unmet);
     if(need.length){ toast("Finish the earlier steps first"); return; }
