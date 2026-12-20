@@ -88,7 +88,7 @@ Keep your feedback short and specific: a list, not an essay.
 <script>
 (function(){
   const C = window.COURSE||{};
-  document.querySelectorAll("[data-video]").forEach(b=>{ const k=b.dataset.video; if(C.extraVideos && C.extraVideos[k]) b.innerHTML = videoHtml(C.extraVideos[k], k); });
+  document.querySelectorAll("[data-video]").forEach(b=>{ const k=b.dataset.video; if(C.extraVideos && C.extraVideos[k]) placeVideo(b, C.extraVideos[k], k); });
   document.querySelectorAll("[data-sh]").forEach(cb=>{
     const k = "sh."+cb.dataset.sh; cb.checked = !!store.get(k,false);
     const row = cb.closest(".check"); const f=()=>row.classList.toggle("done",cb.checked); f();
