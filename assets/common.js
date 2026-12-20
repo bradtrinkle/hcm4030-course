@@ -110,6 +110,18 @@ window.KestrelQC=(function(){
     }
     return `<iframe src="${u}" title="${title}" allowfullscreen></iframe>`;
   };
+  // Puts a video in its box, plus a direct link under it. Some phone browsers (Safari and Chrome on iPhone)
+  // will not start a video on the page; the link opens it in the phone's own player.
+  window.placeVideo = function(box, url, title){
+    if(!box || !url) return;
+    box.innerHTML = videoHtml(url, title);
+    box.classList.add("has-video");
+    if(/\.mp4(\?|$)/i.test(url) && !(box.nextElementSibling && box.nextElementSibling.classList.contains("vlink"))){
+      const a = document.createElement("a"); a.className = "vlink"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Video not playing? Open it in a new tab";
+      box.insertAdjacentElement("afterend", a);
+    }
+  };
   window.toast = function(msg){
     let t = document.querySelector(".toast");
     if(!t){ t = document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); document.body.appendChild(t); }

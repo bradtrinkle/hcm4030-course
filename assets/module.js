@@ -23,8 +23,8 @@
   const C = window.COURSE || {};
 
   /* ---------- config-driven links (Canvas integration) ---------- */
-  if(C.videoUrl && C.videoUrl[N] && $("#videoBox")) $("#videoBox").innerHTML = videoHtml(C.videoUrl[N], LABEL+" video");
-  $$("[data-video]").forEach(box=>{ const k = box.dataset.video; if(C.extraVideos && C.extraVideos[k]) box.innerHTML = videoHtml(C.extraVideos[k], k); });
+  if(C.videoUrl && C.videoUrl[N]) placeVideo($("#videoBox"), C.videoUrl[N], LABEL+" video");
+  $$("[data-video]").forEach(box=>{ const k = box.dataset.video; if(C.extraVideos && C.extraVideos[k]) placeVideo(box, C.extraVideos[k], k); });
   if(C.submitUrl && C.submitUrl[N]) $$(".submitLink").forEach(a=>{ a.href = C.submitUrl[N]; a.style.display = "inline-block"; });
 
   /* ---------- save / restore ---------- */
@@ -74,6 +74,9 @@
   dots.innerHTML = STEP_NAMES.map((n,i)=>`<button class="dot" data-d="${i+1}" type="button"><span class="c">${i+1}</span><span class="l">${esc(n)}</span></button>`).join("");
   function render(){
     steps.forEach(s=>s.classList.toggle("active", Number(s.dataset.step)===cur));
+    // Videos start in hidden steps. Pause any video in a step that is now hidden, and reload any video that
+    // never got going in the step now showing, so iPhone browsers set up the player once it is visible.
+    steps.forEach(s=>$$("video",s).forEach(v=>{ if(Number(s.dataset.step)!==cur){ if(!v.paused) v.pause(); } else if(v.readyState===0) v.load(); }));
     $$(".dot").forEach(d=>{ const i=Number(d.dataset.d); d.classList.toggle("now",i===cur); d.classList.toggle("done",i<cur||store.get(P+"done",false)); d.disabled = i>maxReached; d.setAttribute("aria-current", i===cur?"step":"false"); });
     const pct = store.get(P+"done",false) ? 100 : Math.max(3,Math.min(97,((cur-1)/TOTAL)*100+3));
     $("#fill").style.width = pct+"%"; const mk = $("#marker"); if(mk) mk.style.left = pct+"%";
