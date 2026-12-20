@@ -147,3 +147,20 @@ body{padding-bottom:56px}
 .ai-rule.no{background:#FBE9EC;border-left:6px solid var(--cardinal)}
 .ai-rule.yes{background:#FBE9EC;border-left:6px solid var(--cardinal)}
 .btn-note{font-size:14px;color:#555;margin:6px 0 0}
+
+/* Phones and tablets */
+main a,footer a{overflow-wrap:anywhere}
+@media(max-width:700px){
+  /* Wide tables scroll inside their own box instead of pushing the page sideways. */
+  table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .path li{flex-wrap:wrap}
+  .path a.go{margin-left:58px}
+}
+@media(pointer:coarse){
+  /* Tap targets at least 44 px tall. */
+  .brand,.topbar nav a{display:inline-flex;align-items:center;min-height:44px}
+  .btn,.bk-fab,.choice,.dot{min-height:44px}
+  .dot{min-width:32px}
+  summary{padding:10px 0;min-height:44px;box-sizing:border-box}
+  .vlink{padding:11px 0}
+}
