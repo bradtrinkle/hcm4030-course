@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Video test (instructor only)</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>body{padding:12px}h2{font-size:20px;margin:28px 0 6px}.plain video{width:100%;height:auto;display:block}</style>
+</head>
+<body>
+<h1 style="font-size:22px">Video test for Brad's iPhone</h1>
+<p>Tap play on each video. Note which letters play.</p>
+
+<h2>A. Plain player, no styling</h2>
+<div class="plain"><video controls playsinline preload="metadata" poster="../videos/posters/m1_hemmingsen.jpg"><source src="../videos/m1_hemmingsen.mp4" type="video/mp4"></video></div>
+
+<h2>B. Plain player with captions file</h2>
+<div class="plain"><video controls playsinline preload="metadata" poster="../videos/posters/m1_hemmingsen.jpg"><source src="../videos/m1_hemmingsen.mp4" type="video/mp4"><track kind="captions" src="../videos/m1_hemmingsen.vtt" srclang="en" label="English" default></video></div>
+
+<h2>C. Course video box, old style (like ACCT 4420)</h2>
+<div class="video"><video controls playsinline preload="metadata" poster="../videos/posters/m1_hemmingsen.jpg"><source src="../videos/m1_hemmingsen.mp4" type="video/mp4"></video></div>
+
+<h2>D. Course video box, current style</h2>
+<div class="video has-video"><video controls playsinline preload="metadata" poster="../videos/posters/m1_hemmingsen.jpg"><source src="../videos/m1_hemmingsen.mp4" type="video/mp4"><track kind="captions" src="../videos/m1_hemmingsen.vtt" srclang="en" label="English" default></video></div>
+
+<h2>E. Plain player, no poster, no preload</h2>
+<div class="plain"><video controls playsinline src="../videos/m1_hemmingsen.mp4"></video></div>
+
+<h2>F. Lecture, plain player</h2>
+<div class="plain"><video controls playsinline preload="metadata" poster="../videos/posters/lecture-m1.jpg"><source src="../videos/lecture-m1.mp4" type="video/mp4"></video></div>
+
+<h2>G. ACCT 4420 Module 1 video, plain player</h2>
+<div class="plain"><video controls playsinline preload="metadata"><source src="https://bradtrinkle.github.io/acct4420-course/assets/videos/module-1.mp4" type="video/mp4"></video></div>
+</body>
+</html>
