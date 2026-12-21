@@ -100,15 +100,19 @@ window.KestrelQC=(function(){
       }
     }
   }catch(e){}
+  // iPhone, iPad (which reports itself as a Mac with a touch screen), and Android phones and tablets.
+  window.isPhoneOrTablet = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   window.videoHtml = function(url, title){
     const u = String(url).replace(/&/g,"&amp;").replace(/"/g,"&quot;");
     if(/\.mp4(\?|$)/i.test(url)){
       // Cast and welcome videos have a captions file next to them (same name, .vtt). Lecture videos have captions built into the picture.
       const m = String(url).match(/^videos\/([\w-]+)\.mp4$/); let tr = "";
       if(m && !/^lecture-/.test(m[1])) tr = `<track kind="captions" src="videos/${m[1]}.vtt" srclang="en" label="English"${/^m5_/.test(m[1]) ? "" : " default"}>`;
-      return `<video controls playsinline preload="metadata" title="${title}"><source src="${u}" type="video/mp4">${tr}Your browser cannot play this video. Use the transcript instead.</video>`;
+      // A still from each video (videos/posters/) shows before it plays, so phones do not show a black box.
+      const poster = m ? ` poster="videos/posters/${m[1]}.jpg"` : "";
+      return `<video controls playsinline preload="metadata"${poster} title="${title}"><source src="${u}" type="video/mp4">${tr}Your browser cannot play this video. Use the transcript instead.</video>`;
     }
-    return `<iframe src="${u}" title="${title}" allowfullscreen></iframe>`;
+    return `<iframe src="${u}" title="${title}" allow="fullscreen" allowfullscreen></iframe>`;
   };
   // Puts a video in its box, plus a direct link under it. Some phone browsers (Safari and Chrome on iPhone)
   // will not start a video on the page; the link opens it in the phone's own player.
@@ -118,7 +122,7 @@ window.KestrelQC=(function(){
     box.classList.add("has-video");
     if(/\.mp4(\?|$)/i.test(url) && !(box.nextElementSibling && box.nextElementSibling.classList.contains("vlink"))){
       const a = document.createElement("a"); a.className = "vlink"; a.href = url; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "Video not playing? Open it in a new tab";
+      a.textContent = "Video not playing? Open the video by itself";
       box.insertAdjacentElement("afterend", a);
     }
   };
@@ -403,10 +407,13 @@ window.KestrelQC=(function(){
     refreshBackupUi();
     initAuto();
     // The course asks for Chrome or Edge on a computer; say so plainly on module pages in any other browser.
+    // On a phone or tablet, say what works there (watching and reading) and what needs a computer.
     const host = document.querySelector("main .wrap");
     if(!FS_OK && host && document.querySelector(".step")){
       const n = document.createElement("div"); n.className = "bk-browser"; n.setAttribute("role","alert");
-      n.innerHTML = "<b>Please switch browsers.</b> This course requires <b>Google Chrome or Microsoft Edge on a computer</b>. Your browser cannot save your work automatically, so you could lose it. <b>Open this page in Chrome or Edge.</b>";
+      n.innerHTML = window.isPhoneOrTablet
+        ? "<b>You are on a phone or tablet.</b> Watch the videos and read here. <b>Do the steps, save your work, and upload to Canvas on a computer</b> with Google Chrome or Microsoft Edge. Phones and tablets cannot save your work automatically, so anything you type here could be lost."
+        : "<b>Please switch browsers.</b> This course requires <b>Google Chrome or Microsoft Edge on a computer</b>. Your browser cannot save your work automatically, so you could lose it. <b>Open this page in Chrome or Edge.</b>";
       host.insertBefore(n, host.firstChild);
     }
   }
