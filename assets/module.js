@@ -74,9 +74,8 @@
   dots.innerHTML = STEP_NAMES.map((n,i)=>`<button class="dot" data-d="${i+1}" type="button"><span class="c">${i+1}</span><span class="l">${esc(n)}</span></button>`).join("");
   function render(){
     steps.forEach(s=>s.classList.toggle("active", Number(s.dataset.step)===cur));
-    // Videos start in hidden steps. Pause any video in a step that is now hidden, and reload any video that
-    // never got going in the step now showing, so iPhone browsers set up the player once it is visible.
-    steps.forEach(s=>$$("video",s).forEach(v=>{ if(Number(s.dataset.step)!==cur){ if(!v.paused) v.pause(); } else if(v.readyState===0) v.load(); }));
+    // Pause any video in a step that is now hidden.
+    steps.forEach(s=>{ if(Number(s.dataset.step)!==cur) $$("video",s).forEach(v=>{ if(!v.paused) v.pause(); }); });
     $$(".dot").forEach(d=>{ const i=Number(d.dataset.d); d.classList.toggle("now",i===cur); d.classList.toggle("done",i<cur||store.get(P+"done",false)); d.disabled = i>maxReached; d.setAttribute("aria-current", i===cur?"step":"false"); });
     const pct = store.get(P+"done",false) ? 100 : Math.max(3,Math.min(97,((cur-1)/TOTAL)*100+3));
     $("#fill").style.width = pct+"%"; const mk = $("#marker"); if(mk) mk.style.left = pct+"%";
