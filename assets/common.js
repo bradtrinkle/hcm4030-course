@@ -105,7 +105,7 @@ window.KestrelQC=(function(){
   window.videoHtml = function(url, title){
     const u = String(url).replace(/&/g,"&amp;").replace(/"/g,"&quot;");
     if(/\.mp4(\?|$)/i.test(url)){
-      // Cast and welcome videos have a captions file next to them (same name, .vtt). Lecture videos have captions built into the picture.
+      // Every video has captions built into the picture (cast and welcome videos since Dec 21, 2026).
       // Same player as ACCT 4420. Brad's iPhone test (Dec 21, 2026): this plays; a clipped box with a captions track did not.
       // The captions files stay in videos/ and on the Canvas welcome player; the transcript is under every video.
       const m = String(url).match(/^videos\/([\w-]+)\.mp4$/); const tr = "";
