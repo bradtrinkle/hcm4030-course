@@ -106,8 +106,9 @@ window.KestrelQC=(function(){
     const u = String(url).replace(/&/g,"&amp;").replace(/"/g,"&quot;");
     if(/\.mp4(\?|$)/i.test(url)){
       // Cast and welcome videos have a captions file next to them (same name, .vtt). Lecture videos have captions built into the picture.
-      const m = String(url).match(/^videos\/([\w-]+)\.mp4$/); let tr = "";
-      if(m && !/^lecture-/.test(m[1])) tr = `<track kind="captions" src="videos/${m[1]}.vtt" srclang="en" label="English"${/^m5_/.test(m[1]) ? "" : " default"}>`;
+      // Same player as ACCT 4420. Brad's iPhone test (Dec 21, 2026): this plays; a clipped box with a captions track did not.
+      // The captions files stay in videos/ and on the Canvas welcome player; the transcript is under every video.
+      const m = String(url).match(/^videos\/([\w-]+)\.mp4$/); const tr = "";
       // A still from each video (videos/posters/) shows before it plays, so phones do not show a black box.
       const poster = m ? ` poster="videos/posters/${m[1]}.jpg"` : "";
       return `<video controls playsinline preload="metadata"${poster} title="${title}"><source src="${u}" type="video/mp4">${tr}Your browser cannot play this video. Use the transcript instead.</video>`;
@@ -119,7 +120,6 @@ window.KestrelQC=(function(){
   window.placeVideo = function(box, url, title){
     if(!box || !url) return;
     box.innerHTML = videoHtml(url, title);
-    box.classList.add("has-video");
     if(/\.mp4(\?|$)/i.test(url) && !(box.nextElementSibling && box.nextElementSibling.classList.contains("vlink"))){
       const a = document.createElement("a"); a.className = "vlink"; a.href = url; a.target = "_blank"; a.rel = "noopener";
       a.textContent = "Video not playing? Open the video by itself";
